@@ -55,6 +55,9 @@
   .hero h1{font-size:clamp(2rem,5.4vw,3.3rem); line-height:1.15; margin:0 0 16px; font-weight:900}
   .hero h1 .hl{color:#2fe0c8}
   .hero p.lead{font-size:1.13rem; color:#c4dcea; margin:0 0 26px; max-width:34em}
+  .signal-date{display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;background:#fff;color:#0a2e44;border:3px solid #2fe0c8;border-radius:14px;padding:10px 16px;margin:0 0 18px;font-size:clamp(1.15rem,2.6vw,1.55rem);font-weight:900;line-height:1.25;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+  .signal-date time{font-family:"IBM Plex Mono",monospace;direction:ltr;unicode-bidi:embed;white-space:nowrap}
+  .signal-date-note{font-size:.92rem;font-weight:800;color:#007a6e}
   .hero-cta{display:flex; gap:12px; flex-wrap:wrap; align-items:center}
   .btn{display:inline-flex; align-items:center; justify-content:center; gap:8px; border:0; border-radius:12px;
        padding:13px 24px; font-weight:800; text-decoration:none; min-height:50px; transition:transform .15s ease, background .15s ease}
@@ -277,6 +280,7 @@
   <div class="wrap hero-in">
     <div class="hero-half hero-signal">
       <h1>איתות מניה</h1>
+      <p class="signal-date"><span>📅 תאריך האיתות:</span> <time datetime="2026-12-22T21:00:00+02:00">22/12/2026</time> <span class="signal-date-note">יום שלישי · ~21:00 שעון ישראל</span></p>
       <p class="lead">האיתות היומי שנבחר בציון הגבוה ביותר ובמספר הסקילים הגדול ביותר מעל 7: <strong class="mono">PBR</strong> — קניית מניה, או מכירת פוט מגובה למי שמעדיף אופציה. ההסבר המלא בלשונית המניה מתחת.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#recommendation-video">▶ סרטון הסבר</a>
@@ -285,14 +289,11 @@
       <div class="hero-prices" aria-label="מחירי איתות PBR">
         <span>מחיר קנייה <b>$16.64</b></span><span>סטופ <b>$16.20</b></span><span>לקיחת רווח ראשונית <b>$17.97</b></span><span>מחיר 22/12/2026 ~21:00</span>
       </div>
-      <ul class="hero-points">
-        <li>₪1 לכל איתות</li><li>מעל 5 — כל איתות נוסף חינם</li><li>מקסימום 10 איתותים ביום</li>
-      </ul>
     </div>
 
     <div class="terminal">
       <div class="term-head">
-        <span>איתות היום · PBR</span>
+        <span>איתות היום · PBR · <time datetime="2026-12-22">22/12/2026</time></span>
         <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
       </div>
       <div class="term-body">
@@ -403,16 +404,16 @@
         <span class="tag-pill">מניות ואופציות באותו חלון</span>
         <h2>חלון מניות ואופציות</h2>
         <p class="sub" style="margin-bottom:18px">כל מניה שעולה בבדיקות יכולה להיות מוצעת גם כאופציה על אותה מניה — קניית מניה, או פוט מגובה בסטופ המתאים, לפי האיתות.</p>
-        <h3>תנאי התשלום</h3>
-        <ul>
-          <li><strong>₪1 לכל מניה / איתות</strong></li>
-          <li><strong>עד ₪5 ל־5 איתותים</strong></li>
-          <li><strong>מעל 5 איתותים — כל איתות נוסף חינם</strong></li>
-          <li><strong>מקסימום 10 איתותים ביום</strong></li>
-        </ul>
-        <p style="margin:16px 0 0;color:var(--muted)">דוגמאות: איתות אחד ₪1 · 3 איתותים ₪3 · 5 איתותים ₪5 · 6 עד 10 איתותים ₪5 בלבד.</p>
-        <p style="margin:22px 0 0"><button type="button" class="pay-btn" disabled aria-disabled="true" style="font-size:1.15rem;padding:16px 26px">🔓 פתיחת כל 10 המניות — קונים 5 ב־₪5, הפתיחה חינם לכל 10</button></p>
-        <p style="margin:10px 0 0;color:var(--muted)">קונים 5 איתותים ב־₪5 — וכל 10 המניות של היום נפתחות, בלי תוספת תשלום. התשלום ב־PayPal ייפתח בקרוב.</p>
+        <p style="margin:22px 0 0"><button type="button" id="unlock-open" class="btn btn-primary" aria-expanded="false" aria-controls="unlock-pricing" style="font:inherit;font-weight:800;font-size:1.15rem;padding:16px 34px;cursor:pointer">🔓 פתיחה</button></p>
+        <div id="unlock-pricing" hidden style="margin-top:22px">
+          <h3>תמחור לפי כמות</h3>
+          <p style="margin:0">₪1 למניה · עד 5 מניות ב־₪5.</p>
+          <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
+          <input id="signal-count" type="number" min="1" max="5" value="5" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
+          <strong id="signal-price" aria-live="polite">סך הכול: ₪5</strong></p>
+          <p id="unlock-note" style="margin:10px 0 0;color:var(--muted)">בבחירת 5 מניות נפתחות גם המניות האחרות — כל 10 המניות של היום, בלי תוספת תשלום.</p>
+          <p style="margin:18px 0 0"><button type="button" class="pay-btn" disabled aria-disabled="true">תשלום ופתיחה — בקרוב ב־PayPal</button></p>
+        </div>
       </div>
     </div>
   </section>
@@ -420,15 +421,7 @@
   <section id="signals" class="pricing">
     <div class="wrap">
       <h2>שאר המניות שעלו היום</h2>
-      <p class="sub">עוד 7 איתותים עברו היום ציון טוב. כדי לראות אותם משלמים לפי כמות — בלי מנוי ובלי התחייבות.</p>
-      <div class="card" style="margin-bottom:22px">
-        <h3>מחיר האיתותים</h3>
-        <p style="margin:0">₪1 לאיתות · עד ₪5 ל־5 איתותים · מעל 5 כל איתות נוסף חינם · מקסימום 10 ביום.</p>
-        <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
-        <input id="signal-count" type="number" min="1" max="10" value="6" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
-        <strong id="signal-price" aria-live="polite">סך הכול: ₪5</strong></p>
-                <p style="margin:18px 0 0"><button type="button" class="pay-btn" disabled aria-disabled="true">פתיחת האיתותים בתשלום — בקרוב ב־PayPal</button></p>
-      </div>
+      <p class="sub">עוד 7 איתותים עברו היום ציון טוב. לפתיחה לוחצים על כפתור הפתיחה בחלון מניות ואופציות למעלה.</p>
       <div class="locked"><span>🔒 עוד 7 איתותים מהיום</span><span class="lock-badge">נפתחים בתשלום</span></div>
       <p class="sub" style="margin-top:18px">האיתותים הם מידע לימודי בלבד, אינם ייעוץ השקעות ואינם המלצה לקנות או למכור. מניות עם שחיקה אינן מוצגות כמועמדות, אלא אם הוגדר סטופ מובנה ובטוח במפורש.</p>
     </div>
@@ -564,15 +557,27 @@
       document.getElementById("sum-price").textContent = PLANS[key].price;
     });
   });
+  var unlockOpen = document.getElementById("unlock-open");
+  var unlockPricing = document.getElementById("unlock-pricing");
+  if (unlockOpen && unlockPricing) {
+    unlockOpen.addEventListener("click", function () {
+      var open = unlockPricing.hidden;
+      unlockPricing.hidden = !open;
+      unlockOpen.setAttribute("aria-expanded", open ? "true" : "false");
+    });
+  }
   var signalCount = document.getElementById("signal-count");
   function updateSignalPrice() {
-    var n = Math.max(1, Math.min(10, parseInt(signalCount.value, 10) || 1));
-    var total = Math.min(n, 5);
-    document.getElementById("signal-price").textContent =
-      "סך הכול: ₪" + total + (n > 5 ? " · האיתותים מעל 5 חינם" : "");
+    var n = Math.max(1, Math.min(5, parseInt(signalCount.value, 10) || 1));
+    document.getElementById("signal-price").textContent = "סך הכול: ₪" + n;
+    document.getElementById("unlock-note").textContent = n === 5
+      ? "בבחירת 5 מניות נפתחות גם המניות האחרות — כל 10 המניות של היום, בלי תוספת תשלום."
+      : "נפתחות " + n + " מניות. בבחירת 5 מניות ב־₪5 נפתחות גם המניות האחרות — כל 10 המניות של היום.";
   }
-  signalCount.addEventListener("input", updateSignalPrice);
-  updateSignalPrice();
+  if (signalCount) {
+    signalCount.addEventListener("input", updateSignalPrice);
+    updateSignalPrice();
+  }
 
   document.querySelectorAll('.tab-btn').forEach(function(btn){
     btn.addEventListener('click',function(){
