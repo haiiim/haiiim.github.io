@@ -251,6 +251,23 @@
   .sofi-perf small{display:block;color:#c4dcea;font-weight:600}
   .sofi-prices{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
   .sofi-prices span{background:var(--surface2);border:1px solid var(--line);border-radius:12px;padding:9px 14px;font-weight:700}
+
+  /* past signals track record */
+  .past-signals{border:2px solid var(--line);box-shadow:var(--shadow)}
+  .past-table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
+  .past-table{width:100%;border-collapse:collapse;min-width:720px;background:var(--surface)}
+  .past-table th,.past-table td{padding:14px 16px;text-align:right;border-top:1px solid var(--line);vertical-align:middle}
+  .past-table thead th{border-top:0;background:var(--surface2);font-weight:900;white-space:nowrap}
+  .past-table .past-pct{font-size:1.35rem;font-weight:900;white-space:nowrap}
+  .past-table .past-pct.pos{color:var(--green)}
+  .past-table .past-pct.neg{color:var(--red)}
+  .past-status{font-weight:800;white-space:nowrap}
+  .past-badge{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:6px 12px;font-weight:900;white-space:nowrap;border:2px solid var(--line);background:var(--surface2)}
+  .past-badge.open{color:var(--muted)}
+  .past-badge.profit{color:#fff;background:var(--green);border-color:var(--green)}
+  .past-badge.stop{color:#fff;background:var(--red);border-color:var(--red)}
+  .past-legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
+  .past-note{color:var(--muted);margin:14px 0 0}
 </style>
 </head>
 <body>
@@ -267,6 +284,7 @@
       <a href="#example">איתות היום</a>
       <a href="#recommendation-video">סרטון הסבר</a>
       <a href="#sofi-track">מעקב SOFI</a>
+      <a href="#past-signals">איתותים שעברו</a>
       <a href="#signals">איתותים נוספים</a>
       <a href="#robot">רובוט</a>
       <a href="#legal">אזהרת סיכון</a>
@@ -395,6 +413,45 @@
         </div>
         <p class="sub" style="margin:14px 0 0">האחוז מחושב תמיד מהסגירה של יום הכניסה ($11.98), לא ממחיר פתיחה ולא ממחיר ביניים. העדכון נעשה בדפדפן של המבקר ישירות ממקור שוק (Yahoo Finance) כל דקה כשהמקור נגיש; הנתון עלול להיות מעוכב, ואם המקור חוסם את הקריאה נשאר הערך המאומת האחרון עד לעדכון הבא. ביציאה מהפוזיציה האחוז ייקבע לפי מחיר היציאה ויפסיק להשתנות. מידע לימודי בלבד — לא ייעוץ השקעות ולא הבטחת רווח.</p>
       </article>
+    </div>
+  </section>
+
+
+  <section id="past-signals" style="padding-top:0">
+    <div class="wrap">
+      <div class="card past-signals">
+        <span class="tag-pill">מעקב ביצועים</span>
+        <h2>איתותים שעברו</h2>
+        <p class="sub" style="margin-bottom:20px">רשימת האיתותים הקודמים שעלו לאתר. האחוז מחושב <strong>מהרגע שהאיתות הועלה לאתר</strong> — ממחיר האיתות כפי שהוצג בהעלאה — ומתעדכן בדפדפן ישירות ממקור שוק עד היציאה מהפוזיציה. ביציאה האחוז נקבע לפי מחיר היציאה ומפסיק להשתנות, ומופיע סימן ברור: <strong>✅ נסגר ברווח</strong> עם האחוז שעשתה, או <strong>🛑 נסגר בסטופ</strong> עם האחוז. רווח והפסד מוצגים כמות שהם.</p>
+        <div class="past-legend" aria-label="מקרא מצב איתותים"><span class="past-badge profit">✅ נסגר ברווח +X%</span><span class="past-badge stop">🛑 נסגר בסטופ −X%</span><span class="past-badge open">● פתוח · מתעדכן</span></div>
+        <div class="past-table-wrap">
+          <table class="past-table" aria-label="איתותים שעברו ורווח באחוזים מאז ההעלאה לאתר">
+            <thead>
+              <tr>
+                <th>תאריך העלאה לאתר</th>
+                <th>מניה</th>
+                <th>סוג עסקה</th>
+                <th>מחיר בהעלאה</th>
+                <th>מחיר אחרון</th>
+                <th>רווח / הפסד מאז ההעלאה</th>
+                <th>מצב</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr class="past-signal-row" data-ticker="SOFI" data-upload-price="13.06" data-stop-price="12" data-target-price="14" data-close-type="" data-exit-price="">
+                <td><time datetime="2026-12-22">22/12/2026</time></td>
+                <td><strong class="mono">SOFI</strong></td>
+                <td>קניית מניה / מכירת פוט 12</td>
+                <td class="mono">$13.06</td>
+                <td class="mono past-last">$12.93</td>
+                <td><strong class="past-pct neg">-1.00%</strong></td>
+                <td><span class="past-status past-badge open">● פתוח · מתעדכן</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="past-note">עודכן לאחרונה: <span class="past-updated">22/12/2026 ~21:17 שעון ישראל</span> · הנתון עלול להיות מעוכב; אם מקור השוק חוסם את הקריאה, נשאר הערך המאומת האחרון. שימו לב: מחיר ההעלאה של <span class="mono">SOFI</span> הוא מחיר האיתות שהוצג באתר ($13.06, סגירת 21/12/2026); מעקב הכניסה מיום נר הפטיש ($11.98) מוצג בנפרד למעלה. בכל יום האיתות של היום יעבור לרשימה זו כשהאיתות הבא יעלה. מידע לימודי בלבד — לא ייעוץ השקעות, לא המלצה ולא הבטחת רווח.</p>
+      </div>
     </div>
   </section>
 
@@ -634,6 +691,65 @@
     trySource(0);
     setInterval(function () { trySource(0); }, 60000);
   })();
+
+  // Past signals: percent since the signal was uploaded to the site,
+  // from the published upload price, updated in the visitor's browser
+  // directly from a market source until exit. A row with
+  // data-exit-price freezes at the exit price; data-close-type="profit"|"stop"
+  // shows ✅ נסגר ברווח +X% or 🛑 נסגר בסטופ −X% in the status badge.
+  document.querySelectorAll('.past-signal-row').forEach(function (row) {
+    var ticker = row.getAttribute('data-ticker');
+    var upload = parseFloat(row.getAttribute('data-upload-price'));
+    var exit = parseFloat(row.getAttribute('data-exit-price'));
+    var lastEl = row.querySelector('.past-last');
+    var pctEl = row.querySelector('.past-pct');
+    var statusEl = row.querySelector('.past-status');
+    var updatedEl = document.querySelector('#past-signals .past-updated');
+    function show(price, whenText) {
+      if (!price || price <= 0 || !upload || upload <= 0) return;
+      var pct = (price / upload - 1) * 100;
+      if (lastEl) lastEl.textContent = '$' + price.toFixed(2);
+      if (pctEl) {
+        pctEl.textContent = (pct >= 0 ? '+' : '') + pct.toFixed(2) + '%';
+        pctEl.classList.toggle('pos', pct >= 0);
+        pctEl.classList.toggle('neg', pct < 0);
+      }
+      if (updatedEl && whenText) updatedEl.textContent = whenText;
+    }
+    if (exit > 0) {
+      show(exit, 'מחיר יציאה');
+      var closePct = (exit / upload - 1) * 100;
+      var closeType = (row.getAttribute('data-close-type') || '').toLowerCase();
+      var isStop = closeType === 'stop' || (!closeType && closePct < 0);
+      if (statusEl) {
+        statusEl.className = 'past-status past-badge ' + (isStop ? 'stop' : 'profit');
+        statusEl.textContent = isStop
+          ? '🛑 נסגר בסטופ ' + closePct.toFixed(2) + '%'
+          : '✅ נסגר ברווח +' + closePct.toFixed(2) + '%';
+      }
+      return;
+    }
+    if (!ticker) return;
+    var yahoo = 'https://query1.finance.yahoo.com/v8/finance/chart/' + encodeURIComponent(ticker) + '?interval=1m&range=1d';
+    var sources = [yahoo,
+      'https://api.allorigins.win/raw?url=' + encodeURIComponent(yahoo),
+      'https://api.codetabs.com/v1/proxy/?quest=' + encodeURIComponent(yahoo)];
+    function trySource(i) {
+      if (i >= sources.length) return; // keep last verified value
+      fetch(sources[i], { cache: 'no-store' }).then(function (r) {
+        if (!r.ok) throw new Error(r.status);
+        return r.json();
+      }).then(function (d) {
+        var meta = d && d.chart && d.chart.result && d.chart.result[0] && d.chart.result[0].meta;
+        var price = meta && (meta.regularMarketPrice || meta.previousClose);
+        if (!price) throw new Error('no price');
+        var when = meta.regularMarketTime ? new Date(meta.regularMarketTime * 1000) : new Date();
+        show(price, when.toLocaleString('he-IL', { timeZone: 'Asia/Jerusalem' }) + ' שעון ישראל');
+      }).catch(function () { trySource(i + 1); });
+    }
+    trySource(0);
+    setInterval(function () { trySource(0); }, 60000);
+  });
 
 </script>
 </body>
