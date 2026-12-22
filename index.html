@@ -268,6 +268,22 @@
   .past-badge.stop{color:#fff;background:var(--red);border-color:var(--red)}
   .past-legend{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 16px}
   .past-note{color:var(--muted);margin:14px 0 0}
+  .past-total{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:14px;margin:0 0 18px}
+  .top-total{padding:18px 0}
+  .top-total .past-total{margin:0}
+  @media(max-width:760px){.past-total{grid-template-columns:1fr}}
+  .past-total-box{background:var(--navy);color:#eaf4f9;border:2px solid var(--accent);border-radius:16px;padding:18px 20px;text-align:center}
+  .past-total-box.secondary{background:var(--surface2);color:var(--ink);border-color:var(--line)}
+  .past-total-box span{display:block;font-weight:800;color:#9fc3d8}
+  .past-total-box.secondary span{color:var(--muted)}
+  .past-total-box strong{display:block;font-size:clamp(2rem,5vw,3rem);line-height:1.15;font-weight:900;direction:ltr;unicode-bidi:embed}
+  .past-total-box.secondary strong{font-size:1.7rem}
+  .past-total-box strong.pos{color:#3fd598}
+  .past-total-box strong.neg{color:#ff8a7a}
+  .past-total-box.secondary strong.pos{color:var(--green)}
+  .past-total-box.secondary strong.neg{color:var(--red)}
+  .past-total-box small{display:block;color:#c4dcea;font-weight:600}
+  .past-total-box.secondary small{color:var(--muted)}
 </style>
 </head>
 <body>
@@ -291,6 +307,28 @@
     </div>
   </div>
 </nav>
+
+<section class="top-total" aria-label="רווח או הפסד כולל בראש האתר">
+  <div class="wrap">
+        <div class="past-total" aria-label="רווח או הפסד כולל באחוזים מכל האיתותים">
+          <div class="past-total-box">
+            <span>רווח / הפסד כולל מכל האיתותים</span>
+            <strong id="past-total-pct" class="neg" aria-live="polite">-1.00%</strong>
+            <small>סכום האחוזים של כל המניות שפתחנו עליהן איתות — פתוחות וסגורות</small>
+          </div>
+          <div class="past-total-box secondary">
+            <span>ממוצע לאיתות</span>
+            <strong id="past-average-pct" class="neg">-1.00%</strong>
+            <small>הרווח/ההפסד הכולל חלקי מספר האיתותים</small>
+          </div>
+          <div class="past-total-box secondary">
+            <span>מספר איתותים</span>
+            <strong id="past-total-count">1</strong>
+            <small id="past-total-breakdown">1 פתוח · 0 נסגרו</small>
+          </div>
+        </div>
+  </div>
+</section>
 
 <div class="legal-banner" role="note"><div class="wrap">⚠️ מידע לימודי וכללי בלבד — לא ייעוץ השקעות, לא המלצה ולא הבטחת רווח. מסחר במניות, באופציות וברובוט כרוך בסיכון להפסד, כולל אובדן ההון. <a href="#legal">לקריאת אזהרת הסיכון המלאה</a></div></div>
 
@@ -750,6 +788,47 @@
     trySource(0);
     setInterval(function () { trySource(0); }, 60000);
   });
+
+  // Total profit/loss across every signal stock in the past-signals list.
+  // The headline total is the sum of each signal's percent since upload;
+  // the average is that total divided by the number of signals.
+  (function () {
+    var totalEl = document.getElementById('past-total-pct');
+    var averageEl = document.getElementById('past-average-pct');
+    var countEl = document.getElementById('past-total-count');
+    var breakdownEl = document.getElementById('past-total-breakdown');
+    if (!totalEl || !averageEl || !countEl || !breakdownEl) return;
+    function formatPct(value) {
+      return (value > 0 ? '+' : '') + value.toFixed(2) + '%';
+    }
+    function paint(el, value) {
+      el.textContent = formatPct(value);
+      el.classList.toggle('pos', value > 0);
+      el.classList.toggle('neg', value < 0);
+    }
+    function recalc() {
+      var rows = document.querySelectorAll('.past-signal-row');
+      var total = 0, counted = 0, open = 0, closed = 0;
+      rows.forEach(function (row) {
+        var pctEl = row.querySelector('.past-pct');
+        var pct = pctEl ? parseFloat(pctEl.textContent.replace('%', '')) : NaN;
+        if (isFinite(pct)) { total += pct; counted += 1; }
+        var statusEl = row.querySelector('.past-status');
+        if (statusEl && (statusEl.classList.contains('profit') || statusEl.classList.contains('stop'))) closed += 1;
+        else open += 1;
+      });
+      paint(totalEl, total);
+      paint(averageEl, counted ? total / counted : 0);
+      countEl.textContent = String(rows.length);
+      breakdownEl.textContent = open + ' פתוחים · ' + closed + ' נסגרו';
+    }
+    recalc();
+    var table = document.querySelector('#past-signals .past-table');
+    if (table && window.MutationObserver) {
+      new MutationObserver(recalc).observe(table, { subtree: true, childList: true, characterData: true, attributes: true, attributeFilter: ['class'] });
+    }
+    setInterval(recalc, 5000);
+  })();
 
 </script>
 </body>
