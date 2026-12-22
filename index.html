@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
 <meta name="color-scheme" content="light dark" />
 <link rel="icon" href="data:," />
-<title>דף מכירה לרובוטי מסחר</title>
+<title>OmerTradeAI — איתותים יומיים ורובוט מסחר אוטומטי</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Heebo:wght@400;500;600;700;800;900&family=IBM+Plex+Mono:wght@400;600&display=swap" rel="stylesheet">
@@ -167,6 +167,34 @@
   .risk p{margin:0; color:var(--ink)}
   footer{border-top:1px solid var(--line); padding:30px 0 calc(30px + max(env(safe-area-inset-bottom,0px), var(--bottom-padding,0px))); color:var(--muted); font-size:.92rem}
   .foot-in{display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap}
+
+  /* homepage paths / signals / robot results */
+  .paths{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:-34px;position:relative;z-index:2}
+  @media(max-width:760px){.paths{grid-template-columns:1fr;margin-top:22px}}
+  .path{background:var(--surface);border:2px solid var(--line);border-radius:var(--radius);padding:26px;box-shadow:var(--shadow)}
+  .path.featured{border-color:var(--accent)}
+  .path h3{margin:0 0 8px;font-size:1.35rem}
+  .path p{color:var(--muted);margin:0 0 18px}
+  .free-tag{display:inline-block;background:var(--accent-soft);color:var(--accent);font-weight:900;padding:5px 13px;border-radius:999px;margin-bottom:12px}
+  .signal-card{background:var(--navy);color:#eaf4f9;border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  .signal-card .ticker{font-size:2.6rem;font-weight:900;line-height:1}
+  .signal-card .type{color:#2fe0c8;font-weight:800;font-size:1.15rem}
+  .scores{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0}
+  @media(max-width:680px){.scores{grid-template-columns:repeat(2,1fr)}}
+  .score{background:#0d2c42;border:1px solid #1f4a63;border-radius:12px;padding:12px;text-align:center}
+  .score b{display:block;font-size:1.45rem;color:#2fe0c8}
+  .score span{color:#9fc3d8;font-size:.86rem;font-weight:700}
+  .locked-grid{display:grid;gap:12px}
+  .locked{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border:1.5px dashed var(--line);border-radius:14px;padding:18px 20px}
+  .locked .blur{filter:blur(5px);user-select:none;font-weight:900;letter-spacing:.08em}
+  .lock-badge{background:var(--amber-soft);color:var(--amber);font-weight:900;border-radius:999px;padding:6px 13px;white-space:nowrap}
+  .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  @media(max-width:880px){.gallery{grid-template-columns:1fr}}
+  .result{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);overflow:hidden}
+  .result svg{width:100%;height:auto;display:block;background:#081c2b}
+  .result figcaption{padding:16px 18px;color:var(--muted)}
+  .result figcaption strong{color:var(--ink);display:block;margin-bottom:4px}
+  figure{margin:0}
 </style>
 </head>
 <body>
@@ -177,13 +205,13 @@
       <span class="brand-mark" aria-hidden="true">
         <svg width="20" height="20" viewBox="0 0 24 24" fill="none"><path d="M4 17l5-6 4 3 7-8" stroke="#2fe0c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M15 6h5v5" stroke="#2fe0c8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </span>
-      <span>רובוטי מסחר</span>
+      <span>OmerTradeAI</span>
     </div>
     <div class="nav-links">
-      <a href="#how">איך זה עובד</a>
-      <a href="#plans">מסלולים ומחירים</a>
-      <a href="#compare">השוואה</a>
-      <a href="#signals">איתותים יומיים</a>
+      <a href="#example">איתות לדוגמה</a>
+      <a href="#signals">כל האיתותים</a>
+      <a href="#robot">רובוט אוטומטי</a>
+      <a href="#plans">מסלולי רובוט</a>
       <a href="#faq">שאלות נפוצות</a>
     </div>
   </div>
@@ -192,22 +220,20 @@
 <header class="hero">
   <div class="wrap hero-in">
     <div>
-      <h1>קוד לרובוט מסחר —<br>לניסיון, לתקופה <span class="hl">או לצמיתות</span></h1>
-      <p class="lead">בוחרים מסלול, משלמים, ומקבלים קוד הפעלה אישי לרובוט. מתחילים בניסיון קצר בתשלום סמלי, ורק אם זה מתאים — ממשיכים למסלול תקופה או לרישיון לצמיתות.</p>
+      <h1>איתות מניה אחד <span class="hl">בחינם</span>,<br>ורובוט מסחר אוטומטי</h1>
+      <p class="lead">מתחילים באיתות היומי הראשון בלי לשלם. רוצים את שאר המניות שעלו בבדיקות? משלמים שקל למניה, עד חמישה שקלים בלבד. רוצים אוטומציה? נכנסים לרובוט, בוחרים אפשרויות ורואים תוצאות.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#plans">לצפייה במסלולים</a>
-        <a class="btn btn-ghost" href="#how">איך מקבלים את הקוד?</a>
+        <a class="btn btn-primary" href="#example">ראו את האיתות החינמי</a>
+        <a class="btn btn-ghost" href="#robot">לרובוט האוטומטי</a>
       </div>
       <ul class="hero-points">
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2fe0c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>בלי איסוף פרטים אישיים בדף</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2fe0c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>ניסיון לפני התחייבות</li>
-        <li><svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="#2fe0c8" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>קוד אישי לכל רוכש</li>
+        <li>מניה ראשונה חינם</li><li>מעל 5 מניות — ₪5 בלבד</li><li>רובוט לניסיון, לתקופה או לצמיתות</li>
       </ul>
     </div>
 
     <div class="terminal" aria-hidden="true">
       <div class="term-head">
-        <span>רובוט מסחר · תצוגת המחשה</span>
+        <span>איתות לדוגמה · SOFI</span>
         <span class="dots"><i style="background:#ff5f57"></i><i style="background:#febc2e"></i><i style="background:#28c840"></i></span>
       </div>
       <div class="term-body">
@@ -232,19 +258,154 @@
       </div>
       <div class="license">
         <div>
-          <div class="lbl">קוד הפעלה אישי</div>
-          <div class="code mono">RBOT-••••-••••-••••</div>
+          <div class="lbl">האיתות החינמי של היום</div>
+          <div class="code mono">SOFI · מכירת פוט</div>
         </div>
-        <span class="plan" id="term-plan">מסלול תקופה</span>
+        <span class="plan" id="term-plan">חינם</span>
       </div>
     </div>
   </div>
 </header>
 
 <main>
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="paths">
+        <article class="path featured">
+          <span class="free-tag">מתחילים כאן · חינם</span>
+          <h3>איתותים יומיים למניות ואופציות</h3>
+          <p>מניה אחת לדוגמה פתוחה לכולם. שאר המניות שעברו ציון טוב נעולות עד תשלום.</p>
+          <a class="btn btn-primary" href="#example">לאיתות לדוגמה</a>
+        </article>
+        <article class="path">
+          <span class="free-tag">אוטומציה</span>
+          <h3>רובוט מסחר אוטומטי</h3>
+          <p>אפשרויות הפעלה, הגדרות סיכון, מסלולי ניסיון ותקופה, ותמונות תוצאות להמחשה.</p>
+          <a class="btn btn-primary" href="#robot">לאפשרויות הרובוט</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="example" style="padding-top:10px">
+    <div class="wrap">
+      <h2>האיתות החינמי של היום</h2>
+      <p class="sub">עדכון אחרון: 22/12/2026 · מבוסס סגירת 21/12/2026. מוצגים רק רעיונות שעברו ציון טוב — 8 ומעלה בלפחות סקיל אחד, או מעל 7 ביותר מסקיל אחד.</p>
+      <article class="signal-card">
+        <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end">
+          <div><div class="ticker mono">SOFI</div><div class="type">מכירת פוט</div></div>
+          <span class="free-tag">מניה 1 · חינם</span>
+        </div>
+        <div class="scores" aria-label="ציוני SOFI">
+          <div class="score"><b>8</b><span>אופציות AJ</span></div>
+          <div class="score"><b>8</b><span>אופציות יווני</span></div>
+          <div class="score"><b>8</b><span>אופציות מרווחים</span></div>
+          <div class="score"><b>7</b><span>אופציות אלכסון</span></div>
+          <div class="score"><b>5</b><span>בדיקה לאחור</span></div>
+          <div class="score"><b>7</b><span>מסחר מניות סורק</span></div>
+          <div class="score"><b>4</b><span>מסחר מניות VCP</span></div>
+          <div class="score"><b>7</b><span>מסחר מניות פיננסים</span></div>
+        </div>
+        <p style="margin:0;color:#c4dcea">למה היא נבחרה? ציון מעל 7 בשלושה סקילים שונים. זהו מידע לימודי בלבד, לא ייעוץ השקעות ולא המלצה לפעולה — בודקים מחיר, סיכון וגודל פוזיציה לפני כל עסקה.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="signals" class="pricing">
+    <div class="wrap">
+      <h2>שאר המניות שעלו היום</h2>
+      <p class="sub">עוד 7 איתותים עברו היום ציון טוב. כדי לראות אותם משלמים לפי כמות — בלי מנוי ובלי התחייבות.</p>
+      <div class="card" style="margin-bottom:22px">
+        <h3>מחיר האיתותים</h3>
+        <ul>
+          <li><strong>מניה 1 — חינם</strong></li>
+          <li><strong>מניות 2–5 — ₪1 למניה נוספת</strong> (עד ₪4 בסך הכול)</li>
+          <li><strong>מעל 5 מניות — ₪5 בסך הכול, לא יותר</strong></li>
+        </ul>
+        <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
+        <input id="signal-count" type="number" min="1" max="50" value="6" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
+        <strong id="signal-price" aria-live="polite">סך הכול: ₪5</strong></p>
+        <p class="sub" style="margin:0">דוגמאות: מניה אחת חינם · 3 מניות ₪2 · 5 מניות ₪4 · מעל 5 מניות ₪5 בלבד, לא יותר.</p>
+        <p style="margin:18px 0 0"><button type="button" class="pay-btn" disabled aria-disabled="true">פתיחת האיתותים בתשלום — בקרוב ב־PayPal</button></p>
+      </div>
+      <div class="locked-grid" aria-label="איתותים נעולים">
+        <div class="locked"><span class="blur mono">XXXX · איתות</span><span>ציון טוב בבדיקות</span><span class="lock-badge">🔒 בתשלום</span></div>
+        <div class="locked"><span class="blur mono">XXXX · איתות</span><span>ציון טוב בבדיקות</span><span class="lock-badge">🔒 בתשלום</span></div>
+        <div class="locked"><span class="blur mono">XXXX · איתות</span><span>ציון טוב בבדיקות</span><span class="lock-badge">🔒 בתשלום</span></div>
+        <div class="locked"><span class="blur mono">XXXX · איתות</span><span>ציון טוב בבדיקות</span><span class="lock-badge">🔒 בתשלום</span></div>
+        <div class="locked"><span class="blur mono">XXXX · איתות</span><span>ציון טוב בבדיקות</span><span class="lock-badge">🔒 בתשלום</span></div>
+        <div class="locked"><span class="blur mono">XXXX · איתות</span><span>ציון טוב בבדיקות</span><span class="lock-badge">🔒 בתשלום</span></div>
+        <div class="locked"><span class="blur mono">XXXX · איתות</span><span>ציון טוב בבדיקות</span><span class="lock-badge">🔒 בתשלום</span></div>
+      </div>
+      <p class="sub" style="margin-top:18px">האיתותים הם מידע לימודי בלבד, אינם ייעוץ השקעות ואינם המלצה לקנות או למכור. מניות עם שחיקה אינן מוצגות כמועמדות, אלא אם הוגדר סטופ מובנה ובטוח במפורש.</p>
+    </div>
+  </section>
+
+  <section id="robot">
+    <div class="wrap">
+      <h2>רובוט מסחר אוטומטי</h2>
+      <p class="sub">לא חייבים לקנות איתותים כדי להיכנס לרובוט. בוחרים איך הוא עובד, מגדירים גבולות, ומתחילים בניסיון.</p>
+      <div class="steps">
+        <article class="step"><div class="num">1</div><h3>חצי־אוטומטי</h3><p>הרובוט מכין את הפעולה לפי התנאים, ואתם מאשרים לפני ביצוע. מתאים להתחלה ולבדיקה.</p></article>
+        <article class="step"><div class="num">2</div><h3>אוטומטי מלא</h3><p>כניסה לפי מחיר ותנאים שהוגדרו מראש, עם סטופ, יעד ותקרת כמות קשיחה.</p></article>
+        <article class="step"><div class="num">3</div><h3>דמו ובדיקה</h3><p>מריצים בלי כסף אמיתי, בודקים התנהגות ותוצאות, ורק אז מחליטים אם לעבור לחשבון אמיתי.</p></article>
+      </div>
+      <div class="before-grid" style="margin-top:18px">
+        <article class="card"><h3>אפשרויות והגדרות</h3><ul>
+          <li><strong>מניה וכמות</strong> — עם תקרה שלא חורגים ממנה.</li>
+          <li><strong>מחיר כניסה, סטופ ויעד</strong> — מוגדרים לפני ההפעלה.</li>
+          <li><strong>מניעת כפילות</strong> — לא נפתחת פעולה שנייה כשכבר יש פוזיציה או הוראה פתוחה.</li>
+          <li><strong>עצירה בכל רגע</strong> — השליטה נשארת אצלכם.</li>
+        </ul></article>
+        <article class="card"><h3>לפני הפעלה בכסף אמיתי</h3><ul>
+          <li><strong>מתחילים בדמו</strong> ובסכום קטן.</li>
+          <li><strong>מגדירים הפסד מרבי</strong> וגודל פוזיציה מראש.</li>
+          <li><strong>אין הבטחת רווח</strong> — רובוט הוא כלי, לא תחליף לשיקול דעת.</li>
+        </ul></article>
+      </div>
+
+      <h2 style="margin-top:52px">תמונות תוצאות</h2>
+      <p class="sub">תצוגות להמחשה של אופן העבודה. אלה אינן תוצאות מסחר אמיתיות ואינן הבטחה לביצועים עתידיים; תוצאות מאומתות יפורסמו כאן רק עם תאריך, תקופה ותנאי בדיקה.</p>
+      <div class="gallery">
+        <figure class="result">
+          <svg viewBox="0 0 460 260" role="img" aria-label="גרף המחשה עם כניסה סטופ ויעד">
+            <g stroke="#14344a"><path d="M0 52h460M0 104h460M0 156h460M0 208h460"/></g>
+            <path d="M0 178h460" stroke="#ff5f57" stroke-width="2" stroke-dasharray="8 7"/>
+            <path d="M0 132h460" stroke="#febc2e" stroke-width="2" stroke-dasharray="8 7"/>
+            <path d="M0 62h460" stroke="#28c840" stroke-width="2" stroke-dasharray="8 7"/>
+            <path d="M15 190 C90 176 130 150 190 138 S320 96 445 58" fill="none" stroke="#2fe0c8" stroke-width="3"/>
+            <g fill="#eaf4f9" font-family="Heebo,Arial" font-size="17" font-weight="700"><text x="18" y="50">יעד</text><text x="18" y="122">כניסה</text><text x="18" y="168">סטופ</text></g>
+          </svg>
+          <figcaption><strong>כניסה · סטופ · יעד</strong>כל פעולה מוגדרת מראש עם גבולות ברורים.</figcaption>
+        </figure>
+        <figure class="result">
+          <svg viewBox="0 0 460 260" role="img" aria-label="עקומת תוצאות להמחשה">
+            <g stroke="#14344a"><path d="M0 52h460M0 104h460M0 156h460M0 208h460"/></g>
+            <path d="M15 218 L80 198 L135 206 L195 164 L255 174 L320 118 L385 96 L445 54" fill="none" stroke="#2fe0c8" stroke-width="3"/>
+            <path d="M15 218 L80 198 L135 206 L195 164 L255 174 L320 118 L385 96 L445 54 L445 260 L15 260 Z" fill="#12bfa8" opacity=".16"/>
+            <g fill="#9fc3d8" font-family="Heebo,Arial" font-size="16"><text x="18" y="34">עקומת תוצאות — המחשה בלבד</text></g>
+          </svg>
+          <figcaption><strong>מעקב תוצאות</strong>רואים את הדרך, לא רק את נקודת הסיום — כולל ירידות בדרך.</figcaption>
+        </figure>
+        <figure class="result">
+          <svg viewBox="0 0 460 260" role="img" aria-label="לוח בקרה להמחשה">
+            <rect x="24" y="24" width="412" height="212" rx="16" fill="#0d2c42" stroke="#1f4a63"/>
+            <g font-family="Heebo,Arial"><text x="410" y="62" fill="#eaf4f9" font-size="20" font-weight="800" text-anchor="end">לוח בקרה</text>
+            <text x="410" y="108" fill="#9fc3d8" font-size="17" text-anchor="end">מצב: דמו · פעולה אחת בלבד</text>
+            <text x="410" y="146" fill="#9fc3d8" font-size="17" text-anchor="end">כמות: עד התקרה שהוגדרה</text>
+            <text x="410" y="184" fill="#2fe0c8" font-size="17" font-weight="700" text-anchor="end">סטופ ויעד פעילים</text></g>
+            <circle cx="58" cy="54" r="9" fill="#28c840"/>
+          </svg>
+          <figcaption><strong>שליטה ובקרה</strong>מצב הרובוט, ההגדרות והגבולות במקום אחד.</figcaption>
+        </figure>
+      </div>
+      <p style="margin-top:26px"><a class="btn btn-primary" href="#plans">לבחירת מסלול רובוט</a></p>
+    </div>
+  </section>
+
   <section id="how">
     <div class="wrap">
-      <h2>איך זה עובד</h2>
+      <h2>איך מקבלים את הרובוט</h2>
       <p class="sub">שלושה צעדים, בלי הרשמה ובלי להשאיר פרטים אישיים בדף הזה.</p>
       <div class="steps">
         <article class="step">
@@ -268,7 +429,7 @@
 
   <section id="plans" class="pricing">
     <div class="wrap">
-      <h2>מסלולים ומחירים</h2>
+      <h2>מסלולי רובוט ומחירים</h2>
       <p class="sub">שלושה מסלולים לאותו רובוט — ההבדל הוא משך הרישיון. אפשר להתחיל בניסיון ולשדרג בהמשך.</p>
       <div class="example-tag">
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2.2"/><path d="M12 11v5" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="8" r="1.3" fill="currentColor"/></svg>
@@ -386,37 +547,6 @@
     </div>
   </section>
 
-  <section id="signals">
-    <div class="wrap">
-      <h2>שירות איתותים יומי — אופציות ומניות</h2>
-      <p class="sub">מתעדכן מדי יום מהבדיקות. מוצגים רק רעיונות שעברו ציון טוב — ציון 8 ומעלה בלפחות סקיל אחד, או מעל 7 ביותר מסקיל אחד. סדר הציונים: AJ / יווני / מרווחים / אלכסון / בדיקה לאחור / סורק / VCP / פיננסים.</p>
-      <p class="example-tag">עדכון אחרון: 22/12/2026 · מבוסס סגירת 21/12/2026</p>
-      <div class="card" style="margin-bottom:22px">
-        <h3>מחיר האיתותים</h3>
-        <ul>
-          <li><strong>מניה 1 — חינם</strong></li>
-          <li><strong>מניות 2–5 — ₪1 למניה נוספת</strong> (עד ₪4 בסך הכול)</li>
-          <li><strong>מעל 5 מניות — ₪5 בסך הכול, לא יותר</strong></li>
-        </ul>
-        <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
-        <input id="signal-count" type="number" min="1" max="50" value="1" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
-        <strong id="signal-price" aria-live="polite">סך הכול: חינם</strong></p>
-        <p class="sub" style="margin:0">דוגמאות: מניה אחת חינם · 3 מניות ₪2 · 5 מניות ₪4 · מעל 5 מניות ₪5 בלבד, לא יותר.</p>
-      </div>
-      <div class="compare" role="table" aria-label="איתותים יומיים">
-        <div class="crow head" role="row"><div>טיקר · סוג עסקה</div><div>ציון מוביל</div><div>ציונים לכל סקיל</div><div>הערה</div></div>
-        <div class="crow" role="row"><div><strong>SOFI</strong> · מכירת פוט</div><div>8</div><div>8 / 8 / 8 / 7 / 5 / 7 / 4 / 7</div><div>מעל 7 בשלושה סקילים</div></div>
-        <div class="crow" role="row"><div><strong>F</strong> · מכירת פוט</div><div>8</div><div>7.5 / 8 / 8 / 7 / 6 / 8 / 6 / 5</div><div>מעל 7 בשלושה סקילים</div></div>
-        <div class="crow" role="row"><div><strong>ORCL</strong> · מעקב מניה</div><div>8</div><div>6 / 5 / 6 / 7 / 6 / 8 / 5 / 7</div><div>סורק 8</div></div>
-        <div class="crow" role="row"><div><strong>SPCX</strong> · מעקב מניה</div><div>8</div><div>6 / 5 / 6 / 7 / 6 / 8 / 6 / 4</div><div>סורק 8</div></div>
-        <div class="crow" role="row"><div><strong>NKE</strong> · מעקב היפוך</div><div>8</div><div>7 / 7 / 7 / 4 / 6 / 8 / 1 / 6</div><div>סורק 8</div></div>
-        <div class="crow" role="row"><div><strong>NET</strong> · קניית מניה בפריצה</div><div>8</div><div>3 / 3 / 6 / 2 / 4 / 8 / 5 / 3</div><div>סורק 8</div></div>
-        <div class="crow" role="row"><div><strong>PANW</strong> · קניית מניה בפריצה</div><div>8</div><div>3 / 3 / 6 / 2 / 4 / 8 / 4 / 4</div><div>סורק 8</div></div>
-        <div class="crow" role="row"><div><strong>NOK</strong> · קניית קול / מעקב</div><div>8</div><div>6 / 7 / 7 / 4 / 5 / 7 / 4 / 5</div><div>חפיפת מקורות</div></div>
-      </div>
-      <p class="sub" style="margin-top:18px">האיתותים הם מידע לימודי בלבד, אינם ייעוץ השקעות ואינם המלצה לקנות או למכור. יש לבדוק מחיר, סיכון וגודל פוזיציה לפני כל פעולה. מניות עם שחיקה אינן מוצגות כמועמדות, אלא אם הוגדר סטופ מובנה ובטוח במפורש.</p>
-    </div>
-  </section>
 
   <section id="faq" style="padding-top:0">
     <div class="wrap">
@@ -471,7 +601,7 @@
 
 <footer>
   <div class="wrap foot-in">
-    <span>רובוטי מסחר · קודי הפעלה לניסיון, לתקופה ולצמיתות</span>
+    <span>OmerTradeAI · איתותים יומיים ורובוט מסחר אוטומטי</span>
     <span>המחירים המוצגים הם מחירי דוגמה. המכירה תיפתח לאחר חיבור אמצעי תשלום.</span>
   </div>
 </footer>
@@ -494,7 +624,6 @@
       });
       document.getElementById("sum-plan").textContent = PLANS[key].label;
       document.getElementById("sum-price").textContent = PLANS[key].price;
-      document.getElementById("term-plan").textContent = PLANS[key].term;
     });
   });
   var signalCount = document.getElementById("signal-count");
