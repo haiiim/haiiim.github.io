@@ -196,6 +196,35 @@
   .result figcaption{padding:16px 18px;color:var(--muted)}
   .result figcaption strong{color:var(--ink);display:block;margin-bottom:4px}
   figure{margin:0}
+
+  /* half-page stock signal + explanation tab */
+  .hero-in{min-height:50vh;padding:34px 20px 40px;gap:36px}
+  .hero .term-body img{height:min(36vh,400px);object-fit:contain}
+  .hero-prices{display:flex;gap:10px;flex-wrap:wrap;margin:22px 0 0}
+  .hero-prices span{background:#0d2c42;border:1px solid #1f4a63;border-radius:12px;padding:9px 14px;color:#c4dcea;font-weight:700}
+  .hero-prices b{color:#2fe0c8}
+  .tabs{display:flex;gap:8px;margin:0 0 18px;flex-wrap:wrap}
+  .tab-btn{border:2px solid var(--line);background:var(--surface);color:var(--muted);border-radius:999px;padding:10px 26px;font-weight:900}
+  .tab-btn[aria-selected="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .tab-panel{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;margin-bottom:22px}
+  .tab-panel h3{margin:0 0 10px;font-size:1.25rem}
+  .tab-panel p{margin:0 0 10px;color:var(--muted)}
+  .tab-panel p:last-child{margin-bottom:0}
+  .tab-panel strong{color:var(--ink)}
+  .paths{margin-top:0}
+
+  /* split hero: right half stock signal, left half robot + live */
+  .hero-in{grid-template-columns:1fr 1fr;align-items:stretch;gap:28px;min-height:0}
+  .hero-half{display:flex;flex-direction:column;gap:18px;min-width:0}
+  .hero-signal h1{margin-bottom:0}
+  .hero-signal .lead{margin:0}
+  .hero-robot h2{color:#eaf4f9;margin:0}
+  .hero-robot .lead{margin:0}
+  .live-screen{aspect-ratio:16/9;display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;text-align:center;background:#081c2b;border:2px dashed #2c5f7e;border-radius:var(--radius);color:#9fc3d8;padding:20px}
+  .live-screen .play{width:64px;height:64px;border-radius:50%;background:#12bfa8;color:#03211c;display:grid;place-items:center;font-size:26px}
+  .live-screen strong{color:#eaf4f9;font-size:1.15rem}
+  .hero-note{color:#9fc3d8;font-size:.9rem;margin:0}
+  @media(max-width:860px){.hero-in{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -220,15 +249,17 @@
 
 <header class="hero">
   <div class="wrap hero-in">
-    <div>
-      <h1>איתות מניה,<br>ורובוט מסחר אוטומטי</h1>
-      <p class="lead">מתחילים באיתות היומי הראשון. רוצים את שאר המניות שעלו בבדיקות? משלמים שקל למניה, עד חמישה שקלים בלבד. רוצים אוטומציה? נכנסים לרובוט, בוחרים אפשרויות ורואים תוצאות.</p>
+    <div class="hero-half hero-signal">
+      <h1>איתות מניה</h1>
+      <p class="lead">האיתות היומי שנבחר בציון הגבוה ביותר ובמספר הסקילים הגדול ביותר: <strong class="mono">SOFI</strong> — קניית מניה, או מכירת פוט למי שמעדיף אופציה. ההסבר המלא בלשונית המניה מתחת.</p>
       <div class="hero-cta">
-        <a class="btn btn-primary" href="#example">ראו את האיתות לדוגמה</a>
-        <a class="btn btn-ghost" href="#robot">לרובוט האוטומטי</a>
+        <a class="btn btn-primary" href="#example">להסבר בלשונית מניה</a>
+      </div>
+      <div class="hero-prices" aria-label="מחירי איתות SOFI">
+        <span>מחיר קנייה <b>$13.06</b></span><span>סטופ <b>$12</b></span><span>לקיחת רווח ראשונית <b>$14</b></span>
       </div>
       <ul class="hero-points">
-        <li>מניה ראשונה — ₪0</li><li>מעל 5 מניות — ₪5 בלבד</li><li>רובוט לניסיון, לתקופה או לצמיתות</li>
+        <li>מניה ראשונה — ₪0</li><li>מעל 5 מניות — ₪5 בלבד</li>
       </ul>
     </div>
 
@@ -248,33 +279,44 @@
         <span class="plan" id="term-plan">₪0</span>
       </div>
     </div>
+
+    <div class="hero-half hero-robot">
+      <h2>רובוט מסחר</h2>
+      <p class="lead">צפייה בשידור החי מחלון ה־MetaTrader — לראות בזמן אמת איך רובוט המסחר עובד, אילו פעולות הוא פותח ואיך הוא מנהל סטופ ויעד.</p>
+      <div class="live-screen" aria-label="מסך השידור החי של רובוט המסחר">
+        <span class="play" aria-hidden="true">▶</span>
+        <strong>השידור החי יופיע כאן</strong>
+        <span>חלון ה־MetaTrader של הרובוט, אונליין</span>
+      </div>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#robot-live">▶ צפייה בשידור החי</a>
+        <a class="btn btn-ghost" href="#robot">לאפשרויות הרובוט</a>
+      </div>
+      <p class="hero-note">הצפייה להמחשה וללימוד בלבד, אינה ייעוץ השקעות ואינה הבטחת רווח.</p>
+    </div>
   </div>
 </header>
 
 <main>
-  <section style="padding-top:0">
-    <div class="wrap">
-      <div class="paths">
-        <article class="path featured">
-          <span class="tag-pill">מתחילים כאן</span>
-          <h3>איתותים יומיים למניות ואופציות</h3>
-          <p>מניה אחת לדוגמה פתוחה לכולם. שאר המניות שעברו ציון טוב נעולות עד תשלום.</p>
-          <a class="btn btn-primary" href="#example">לאיתות לדוגמה</a>
-        </article>
-        <article class="path">
-          <span class="tag-pill">אוטומציה</span>
-          <h3>רובוט מסחר אוטומטי</h3>
-          <p>אפשרויות הפעלה, הגדרות סיכון, מסלולי ניסיון ותקופה, ותמונות תוצאות להמחשה.</p>
-          <a class="btn btn-primary" href="#robot">לאפשרויות הרובוט</a>
-        </article>
-      </div>
-    </div>
-  </section>
-
   <section id="example" style="padding-top:10px">
     <div class="wrap">
-      <h2>האיתות של היום</h2>
+      <h2>האיתות של היום — הסבר</h2>
       <p class="sub">עדכון אחרון: 22/12/2026 · מבוסס סגירת 21/12/2026. מוצגים רק רעיונות שעברו ציון טוב — 8 ומעלה בלפחות סקיל אחד, או מעל 7 ביותר מסקיל אחד.</p>
+      <div class="tabs" role="tablist" aria-label="הסבר האיתות">
+        <button type="button" class="tab-btn" role="tab" id="tab-stock" aria-selected="true" aria-controls="panel-stock">מניה</button>
+        <button type="button" class="tab-btn" role="tab" id="tab-option" aria-selected="false" aria-controls="panel-option">אופציה</button>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-stock" aria-labelledby="tab-stock">
+        <h3>הסבר — מניה <span class="mono">SOFI</span></h3>
+        <p>המניה נבחרה כי עלתה בציון הגבוה ביותר ובמספר הסקילים הגדול ביותר מעל 7 — שלושה סקילים בציון 8: אופציות AJ, אופציות יווני ואופציות מרווחים.</p>
+        <p><strong>מחיר קנייה $13.06</strong> (סגירת 21/12/2026). <strong>מחיר סטופ $12</strong> — אזור הלחץ הקרוב ביותר מתחת למחיר הקיים. <strong>לקיחת רווח ראשונית $14</strong> — הקו הקרוב ביותר מעל המחיר. ניתן גם לבקש מחיר כניסה מדויק.</p>
+        <p>הגרף למעלה הוא הגרף המלא של המניה: נרות, ממוצע 20, ווליום, סטוכסטיק, CCI, לחץ/מקס וגאפים. פין AJ לא אומת בגרף זה, לכן המחירים נקבעו לפי הלחץ/מקס.</p>
+      </div>
+      <div class="tab-panel" role="tabpanel" id="panel-option" aria-labelledby="tab-option" hidden>
+        <h3>הסבר — אופציה על אותה מניה</h3>
+        <p>אותה מניה מוצעת גם כאופציה: <strong>מכירת פוט מגובה בסטרייק $12</strong> — אותו מחיר סטופ של המניה, למעוניינים בפוט מגובה במקום קניית מניה.</p>
+        <p>ניתן גם לבקש מחיר כניסה מדויק. זהו מידע לימודי בלבד, לא ייעוץ השקעות ולא המלצה לפעולה.</p>
+      </div>
       <article class="signal-card">
         <div style="display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:end">
           <div><div class="ticker mono">SOFI</div><div class="type">מכירת פוט</div></div>
@@ -298,6 +340,25 @@
         <p style="margin:0 0 12px;color:#c4dcea">המחירים לפי הגרף וסגירת 21/12/2026 ($13.06): הסטופ הוא אזור הלחץ הקרוב ביותר מתחת למחיר הקיים — לחץ 1 ב־$12. לקיחת הרווח הראשונית היא הקו הקרוב ביותר מעל המחיר — מקס 1 ב־$14 (הלחץ הבא מעליו ב־$15). פין AJ לא אומת בגרף זה, לכן המחירים נקבעו לפי הלחץ/מקס. באופציה האיתות הוא מכירת פוט בסטרייק $12. ניתן גם לבקש מחיר כניסה מדויק.</p>
         <p style="margin:0;color:#c4dcea">למה היא נבחרה? ציון מעל 7 בשלושה סקילים שונים. זהו מידע לימודי בלבד, לא ייעוץ השקעות ולא המלצה לפעולה — בודקים מחיר, סיכון וגודל פוזיציה לפני כל עסקה.</p>
       </article>
+    </div>
+  </section>
+
+  <section style="padding-top:0">
+    <div class="wrap">
+      <div class="paths">
+        <article class="path featured">
+          <span class="tag-pill">מתחילים כאן</span>
+          <h3>איתותים יומיים למניות ואופציות</h3>
+          <p>מניה אחת לדוגמה פתוחה לכולם. שאר המניות שעברו ציון טוב נעולות עד תשלום.</p>
+          <a class="btn btn-primary" href="#example">לאיתות לדוגמה</a>
+        </article>
+        <article class="path">
+          <span class="tag-pill">אוטומציה</span>
+          <h3>רובוט מסחר אוטומטי</h3>
+          <p>אפשרויות הפעלה, הגדרות סיכון, מסלולי ניסיון ותקופה, ותמונות תוצאות להמחשה.</p>
+          <a class="btn btn-primary" href="#robot">לאפשרויות הרובוט</a>
+        </article>
+      </div>
     </div>
   </section>
 
@@ -634,6 +695,15 @@
   }
   signalCount.addEventListener("input", updateSignalPrice);
   updateSignalPrice();
+
+  document.querySelectorAll('.tab-btn').forEach(function(btn){
+    btn.addEventListener('click',function(){
+      document.querySelectorAll('.tab-btn').forEach(function(b){
+        var on=b===btn; b.setAttribute('aria-selected',on?'true':'false');
+        document.getElementById(b.getAttribute('aria-controls')).hidden=!on;
+      });
+    });
+  });
 </script>
 </body>
 </html>
