@@ -395,13 +395,13 @@
         <h3>מחיר האיתותים</h3>
         <ul>
           <li><strong>מניה 1 — חינם</strong></li>
-          <li><strong>מניות 2–5 — ₪1 למניה</strong> (עד ₪4 בסך הכול)</li>
-          <li><strong>מעל 5 מניות — כל מניה נוספת חינם</strong></li>
+          <li><strong>מניות 2–5 — ₪1 למניה נוספת</strong> (עד ₪4 בסך הכול)</li>
+          <li><strong>מעל 5 מניות — ₪5 בסך הכול, לא יותר</strong></li>
         </ul>
         <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
         <input id="signal-count" type="number" min="1" max="50" value="1" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
         <strong id="signal-price" aria-live="polite">סך הכול: חינם</strong></p>
-        <p class="sub" style="margin:0">דוגמאות: מניה אחת חינם · 3 מניות ₪2 · 5 מניות ₪4 · 6 מניות ומעלה ₪4 בלבד.</p>
+        <p class="sub" style="margin:0">דוגמאות: מניה אחת חינם · 3 מניות ₪2 · 5 מניות ₪4 · מעל 5 מניות ₪5 בלבד, לא יותר.</p>
       </div>
       <div class="compare" role="table" aria-label="איתותים יומיים">
         <div class="crow head" role="row"><div>טיקר · סוג עסקה</div><div>ציון מוביל</div><div>ציונים לכל סקיל</div><div>הערה</div></div>
@@ -500,7 +500,7 @@
   var signalCount = document.getElementById("signal-count");
   function updateSignalPrice() {
     var n = Math.max(1, Math.min(50, parseInt(signalCount.value, 10) || 1));
-    var total = Math.max(0, Math.min(n, 5) - 1);
+    var total = n > 5 ? 5 : Math.max(0, n - 1);
     document.getElementById("signal-price").textContent =
       total === 0 ? "סך הכול: חינם" : "סך הכול: ₪" + total;
   }
