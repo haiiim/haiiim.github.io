@@ -284,6 +284,16 @@
   .past-total-box.secondary strong.neg{color:var(--red)}
   .past-total-box small{display:block;color:#c4dcea;font-weight:600}
   .past-total-box.secondary small{color:var(--muted)}
+
+  /* today 10 stocks list, then past signals displayed below */
+  .today-list{display:grid;gap:12px}
+  .today-row{display:flex;justify-content:space-between;align-items:center;gap:16px;background:var(--surface);border:1.5px solid var(--line);border-radius:14px;padding:16px 20px}
+  .today-row.open{border-color:var(--accent);box-shadow:var(--shadow)}
+  .today-row.locked-row{border-style:dashed}
+  .today-num{width:38px;height:38px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-weight:900;flex:none}
+  .today-main{display:flex;align-items:center;gap:14px;min-width:0}
+  .today-main strong{font-size:1.1rem}
+  .today-main small{display:block;color:var(--muted);font-weight:600}
 </style>
 </head>
 <body>
@@ -300,8 +310,8 @@
       <a href="#example">איתות היום</a>
       <a href="#recommendation-video">סרטון הסבר</a>
       <a href="#sofi-track">מעקב SOFI</a>
+      <a href="#signals">10 המניות של היום</a>
       <a href="#past-signals">איתותים שעברו</a>
-      <a href="#signals">איתותים נוספים</a>
       <a href="#robot">רובוט</a>
       <a href="#legal">אזהרת סיכון</a>
     </div>
@@ -455,11 +465,52 @@
   </section>
 
 
-  <section id="past-signals" style="padding-top:0">
+
+  <section id="stocks-options" style="padding-top:0">
+    <div class="wrap">
+      <div class="card" style="border:2px solid var(--accent);box-shadow:var(--shadow)">
+        <span class="tag-pill">מניות ואופציות באותו חלון</span>
+        <h2>חלון מניות ואופציות</h2>
+        <p class="sub" style="margin-bottom:18px">החלון פותח את <strong>10 המניות של היום</strong> שמופיעות מתחתיו. כל מניה יכולה להיות מוצעת גם כאופציה על אותה מניה — קניית מניה, או פוט מגובה בסטופ המתאים, לפי האיתות. מתחת ל־10 של היום מופיעים האיתותים שכבר חלפו, והם נשארים מוצגים.</p>
+        <p style="margin:22px 0 0"><button type="button" id="unlock-open" class="btn btn-primary" aria-expanded="false" aria-controls="unlock-pricing" style="font:inherit;font-weight:800;font-size:1.15rem;padding:16px 34px;cursor:pointer">🔓 פתיחת 10 המניות של היום</button></p>
+        <div id="unlock-pricing" hidden style="margin-top:22px">
+          <h3>תמחור לפי כמות</h3>
+          <p style="margin:0">₪1 למניה · עד 5 מניות ב־₪5.</p>
+          <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
+          <input id="signal-count" type="number" min="1" max="5" value="5" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
+          <strong id="signal-price" aria-live="polite">סך הכול: ₪5</strong></p>
+          <p id="unlock-note" style="margin:10px 0 0;color:var(--muted)">בבחירת 5 מניות נפתחות גם המניות האחרות — כל 10 המניות של היום, בלי תוספת תשלום.</p>
+          <p style="margin:18px 0 0"><button type="button" class="pay-btn" disabled aria-disabled="true">תשלום ופתיחה — בקרוב ב־PayPal</button></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="signals" class="pricing">
+    <div class="wrap">
+      <h2>10 המניות שעלו היום</h2>
+      <p class="sub">אלה 10 המניות של היום, 22/12/2026, מתחת לחלון המניות והאופציות. הראשונה מוצגת; השאר נפתחות בלחיצה על פתיחה למעלה — קונים 5 ב־₪5, וכל 10 המניות נפתחות בלי תוספת תשלום. מתחתיהן מופיעים האיתותים שכבר חלפו, והם נשארים מוצגים.</p>
+      <div class="today-list" aria-label="10 המניות שעלו היום">
+        <div class="today-row open"><div class="today-main"><span class="today-num">1</span><div><strong class="mono">WU</strong> · איתות היום<small>קנייה $5.89 · סטופ $5.64 · לקיחת רווח ראשונית $6.15 · או מכירת פוט מגובה 5.50</small></div></div><span class="lock-badge">מוצג</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">2</span><div><strong>🔒 מניה 2 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">3</span><div><strong>🔒 מניה 3 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">4</span><div><strong>🔒 מניה 4 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">5</span><div><strong>🔒 מניה 5 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">6</span><div><strong>🔒 מניה 6 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">7</span><div><strong>🔒 מניה 7 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">8</span><div><strong>🔒 מניה 8 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">9</span><div><strong>🔒 מניה 9 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+        <div class="today-row locked-row"><div class="today-main"><span class="today-num">10</span><div><strong>🔒 מניה 10 מהיום</strong><small>הטיקר, הגרף והמחירים נפתחים בתשלום</small></div></div><span class="lock-badge">נפתח בתשלום</span></div>
+      </div>
+      <p class="sub" style="margin-top:18px">האיתותים הם מידע לימודי בלבד, אינם ייעוץ השקעות ואינם המלצה לקנות או למכור. מניות עם שחיקה אינן מוצגות כמועמדות, אלא אם הוגדר סטופ מובנה ובטוח במפורש.</p>
+    </div>
+  </section>
+
+<section id="past-signals" style="padding-top:0">
     <div class="wrap">
       <div class="card past-signals">
         <span class="tag-pill">מעקב ביצועים</span>
-        <h2>איתותים שעברו</h2>
+        <h2>האיתותים שכבר חלפו — נשארים מוצגים</h2>
         <p class="sub" style="margin-bottom:20px">רשימת האיתותים הקודמים. האחוז מחושב <strong>מהכניסה ביום האיתות</strong> — ממחיר סגירת יום האיתות — ומתעדכן בדפדפן ישירות ממקור שוק עד היציאה מהפוזיציה. ביציאה האחוז נקבע לפי מחיר היציאה ומפסיק להשתנות, ומופיע סימן ברור: <strong>✅ נסגר ברווח</strong> עם האחוז שעשתה, או <strong>🛑 נסגר בסטופ</strong> עם האחוז. רווח והפסד מוצגים כמות שהם.</p>
         <div class="past-legend" aria-label="מקרא מצב איתותים"><span class="past-badge profit">✅ נסגר ברווח +X%</span><span class="past-badge stop">🛑 נסגר בסטופ −X%</span><span class="past-badge open">● פתוח · מתעדכן</span></div>
         <div class="past-table-wrap">
@@ -499,35 +550,6 @@
         </div>
         <p class="past-note">עודכן לאחרונה: <span class="past-updated">22/12/2026 ~21:17 שעון ישראל</span> · הנתון עלול להיות מעוכב; אם מקור השוק חוסם את הקריאה, נשאר הערך המאומת האחרון. הרווח הכולל מתחיל מהרווח של <span class="mono">SOFI</span>: הכניסה נרשמה ביום האיתות, 16/12/2026, במחיר סגירת אותו יום $11.98, ובמחיר $12.93 זה +7.93% מהכניסה. PBR מסומנת כאיתות של אתמול, 21/12/2026, כניסה בסגירת אותו יום $16.41, ובמחיר $16.64 זה +1.40% מהכניסה. איתות היום הוא WU, 22/12/2026. בכל יום האיתות של היום יעבור לרשימה זו כשהאיתות הבא יעלה, עם הכניסה ביום האיתות שלו. מידע לימודי בלבד — לא ייעוץ השקעות, לא המלצה ולא הבטחת רווח.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="stocks-options" style="padding-top:0">
-    <div class="wrap">
-      <div class="card" style="border:2px solid var(--accent);box-shadow:var(--shadow)">
-        <span class="tag-pill">מניות ואופציות באותו חלון</span>
-        <h2>חלון מניות ואופציות</h2>
-        <p class="sub" style="margin-bottom:18px">כל מניה שעולה בבדיקות יכולה להיות מוצעת גם כאופציה על אותה מניה — קניית מניה, או פוט מגובה בסטופ המתאים, לפי האיתות.</p>
-        <p style="margin:22px 0 0"><button type="button" id="unlock-open" class="btn btn-primary" aria-expanded="false" aria-controls="unlock-pricing" style="font:inherit;font-weight:800;font-size:1.15rem;padding:16px 34px;cursor:pointer">🔓 פתיחה</button></p>
-        <div id="unlock-pricing" hidden style="margin-top:22px">
-          <h3>תמחור לפי כמות</h3>
-          <p style="margin:0">₪1 למניה · עד 5 מניות ב־₪5.</p>
-          <p style="margin:16px 0 8px"><label for="signal-count"><strong>כמה מניות?</strong></label>
-          <input id="signal-count" type="number" min="1" max="5" value="5" inputmode="numeric" style="width:90px;padding:10px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);font:inherit">
-          <strong id="signal-price" aria-live="polite">סך הכול: ₪5</strong></p>
-          <p id="unlock-note" style="margin:10px 0 0;color:var(--muted)">בבחירת 5 מניות נפתחות גם המניות האחרות — כל 10 המניות של היום, בלי תוספת תשלום.</p>
-          <p style="margin:18px 0 0"><button type="button" class="pay-btn" disabled aria-disabled="true">תשלום ופתיחה — בקרוב ב־PayPal</button></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section id="signals" class="pricing">
-    <div class="wrap">
-      <h2>שאר המניות שעלו היום</h2>
-      <p class="sub">עוד 7 איתותים עברו היום ציון טוב. לפתיחה לוחצים על כפתור הפתיחה בחלון מניות ואופציות למעלה.</p>
-      <div class="locked"><span>🔒 עוד 7 איתותים מהיום</span><span class="lock-badge">נפתחים בתשלום</span></div>
-      <p class="sub" style="margin-top:18px">האיתותים הם מידע לימודי בלבד, אינם ייעוץ השקעות ואינם המלצה לקנות או למכור. מניות עם שחיקה אינן מוצגות כמועמדות, אלא אם הוגדר סטופ מובנה ובטוח במפורש.</p>
     </div>
   </section>
 
